@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Penduduk Desa Gondang Winangun</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tema-desa.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="data-service.js"></script>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="logo-ngadirejo.jpg" alt="Lambang pemerintah desa" class="logo-gambar" width="52" height="52">
+            <span>GOWIN<small>Data dan Profil Desa Gondang Winangun</small></span>
+        </a>
+
+        <button class="hamburger-btn" id="hamburgerBtn" aria-expanded="false" aria-controls="navMenu">Menu</button>
+
+        <div class="nav-links" id="navMenu">
+            <a href="index.html" class="active" aria-current="page">Beranda</a>
+            <a href="#dusun">Data Kependudukan</a>
+            <a href="rekap_penduduk.html">Rekapitulasi Desa</a>
+            <a href="profil.html">Profil Desa</a>
+            <a href="sampah.html">Iuran Sampah</a>
+            <a href="admin.html">Panel Admin</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="wrap">
+        <section class="beranda">
+            <div>
+                <div class="eyebrow">Kecamatan Ngadirejo, Kabupaten Temanggung</div>
+                <h1>Data penduduk Desa Gondang Winangun</h1>
+                <p>Cari data kepala keluarga, bantuan sosial, kondisi rumah, pendidikan, dan iuran sampah warga di sembilan dusun.</p>
+                <div class="aksi">
+                    <a class="tombol" href="#dusun">Pilih dusun</a>
+                    <a class="tombol tombol-lain" href="rekap_penduduk.html">Lihat rekapitulasi desa</a>
+                </div>
+            </div>
+            <figure>
+                <img src="foto-desa.jpg" alt="Warga mengerjakan Padat Karya Tunai Desa di dekat gapura desa" width="1269" height="952" fetchpriority="high">
+                <figcaption>Padat Karya Tunai Desa 2025, Desa Gondang Winangun.</figcaption>
+            </figure>
+        </section>
+
+        <p class="ringkas" id="ringkasan" role="status">Memuat jumlah warga...</p>
+
+        <section class="bagian" id="dusun">
+            <h2>Pilih dusun</h2>
+            <p class="ket">Ketuk nama dusun untuk melihat daftar kepala keluarga, kondisi rumah, status bantuan, dan data tiap RT.</p>
+            <ul class="daftar-dusun">
+                <li><a href="penduduk.html?dusun=Gandu">Gandu <span id="count-GANDU">memuat</span></a></li>
+                <li><a href="penduduk.html?dusun=Carikan">Carikan <span id="count-CARIKAN">memuat</span></a></li>
+                <li><a href="penduduk.html?dusun=Klurak">Klurak <span id="count-KLURAK">memuat</span></a></li>
+                <li><a href="penduduk.html?dusun=Gamblok">Gamblok <span id="count-GAMBLOK">memuat</span></a></li>
+                <li><a href="penduduk.html?dusun=Kejawan">Kejawan <span id="count-KEJAWAN">memuat</span></a></li>
+                <li><a href="penduduk.html?dusun=Pancas">Pancas <span id="count-PANCAS">memuat</span></a></li>
+                <li><a href="penduduk.html?dusun=Kedawung">Kedawung <span id="count-KEDAWUNG">memuat</span></a></li>
+                <li><a href="penduduk.html?dusun=Kaligalang">Kaligalang <span id="count-KALIGALANG">memuat</span></a></li>
+                <li><a href="penduduk.html?dusun=Karangrejo">Karangrejo <span id="count-KARANGREJO">memuat</span></a></li>
+            </ul>
+        </section>
+
+        <section class="bagian" id="data">
+            <h2>Data dan layanan lainnya</h2>
+            <div class="layanan">
+                <div>
+                    <h3>Catatan kependudukan</h3>
+                    <ul>
+                        <li><a href="penduduk.html">Data penduduk</a><p>Kepala keluarga, NIK, jumlah jiwa, dan susunan keluarga per RT.</p></li>
+                        <li><a href="kelahiran.html">Data kelahiran</a><p>Pencatatan bayi lahir dan status akta kelahiran.</p></li>
+                        <li><a href="kematian.html">Data kematian</a><p>Warga yang wafat, penyebab, usia, dan akta kematian.</p></li>
+                        <li><a href="pendidikan.html">Data pendidikan</a><p>Jenjang pendidikan warga dari PAUD sampai perguruan tinggi.</p></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Kesejahteraan warga</h3>
+                    <ul>
+                        <li><a href="kemiskinan.html">Data kemiskinan (Desil)</a><p>Desil 1 sampai 10. Desil 1 sampai 4 menjadi sasaran prioritas bantuan.</p></li>
+                        <li><a href="rumah.html">Kepemilikan dan kondisi rumah</a><p>Status rumah, atap, dinding, lantai, dan penilaian rumah layak huni.</p></li>
+                        <li><a href="bantuan.html">Bantuan sosial</a><p>Penerima PKH, BLT Dana Desa, BPNT, KIS, dan beras cadangan pangan.</p></li>
+                    </ul>
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="sampah.html">Iuran sampah</a><p>Cek tagihan bulanan pengelolaan sampah rumah tangga.</p></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="kaki">
+    <div class="wrap">
+        <div class="kaki-isi">
+            <div>
+                <strong>Pemerintah Desa Gondang Winangun</strong><br>
+                Jl. Ngadirejo - Nglarug km 1, Kec. Ngadirejo, Kab. Temanggung, Jawa Tengah 56255
+            </div>
+            <div>
+                <strong>Hubungi kantor desa</strong><br>
+                WhatsApp: <a href="https://wa.me/62895622386548" target="_blank" rel="noopener">0895-6223-86548</a><br>
+                Email: <a href="mailto:pemdesgondangwinangun@gmail.com">pemdesgondangwinangun@gmail.com</a>
+            </div>
+        </div>
+        <p class="kaki-bawah">&copy; 2026 Pemerintah Desa Gondang Winangun, Kec. Ngadirejo.</p>
+    </div>
+</footer>
+
+<script>
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    function aturMenu(buka) {
+        navMenu.classList.toggle('tampil-menu', buka);
+        hamburgerBtn.setAttribute('aria-expanded', String(buka));
+    }
+    hamburgerBtn.addEventListener('click', () => aturMenu(!navMenu.classList.contains('tampil-menu')));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => aturMenu(false)));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navMenu.classList.contains('tampil-menu')) { aturMenu(false); hamburgerBtn.focus(); }
+    });
+
+    // Jumlah warga diambil dari DataService; bila gagal, tampilkan pesan yang jelas.
+    async function muatStatistikBeranda() {
+        const ringkasan = document.getElementById('ringkasan');
+        try {
+            const dataWarga = await DataService.getPenduduk();
+            let totalJiwa = 0;
+            const countDusun = {};
+            DAFTAR_DUSUN.forEach(d => countDusun[d] = 0);
+            dataWarga.forEach(w => {
+                const d = (w.dusun || '').trim().toUpperCase();
+                totalJiwa += parseInt(w.jumlah_jiwa) || 1;
+                countDusun[d] = (countDusun[d] || 0) + 1;
+            });
+            if (dataWarga.length === 0) {
+                ringkasan.innerText = 'Belum ada data warga yang termuat. Jika ini tidak wajar, periksa sambungan internet lalu muat ulang halaman.';
+                document.querySelectorAll('[id^="count-"]').forEach(el => el.innerText = 'belum termuat');
+                return;
+            }
+            ringkasan.innerHTML = `Tercatat <b>${dataWarga.length}</b> kepala keluarga dengan <b>${totalJiwa}</b> jiwa di 9 dusun.`;
+            DAFTAR_DUSUN.forEach(d => {
+                const el = document.getElementById(`count-${d}`);
+                if (el) el.innerText = `${countDusun[d] || 0} KK`;
+            });
+        } catch (e) {
+            console.warn('Gagal memuat statistik beranda:', e);
+            ringkasan.innerText = 'Jumlah warga belum dapat dimuat. Periksa sambungan internet, lalu muat ulang halaman.';
+            document.querySelectorAll('[id^="count-"]').forEach(el => el.innerText = 'belum termuat');
+        }
+    }
+    window.addEventListener('DOMContentLoaded', muatStatistikBeranda);
+</script>
+
+</body>
+</html>

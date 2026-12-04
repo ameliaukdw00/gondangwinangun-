@@ -1,0 +1,103 @@
+/* TEMA DESA: dimuat SETELAH style.css di setiap halaman.
+   Pembaca utama: perangkat desa dan warga lanjut usia, jadi huruf besar, kontras tinggi,
+   target sentuh 44px ke atas, tanpa animasi.
+   Motif identitas: kop surat (garis ganda di bawah header) dan buku register (garis tipis antarbaris).
+   Dial: ENERGY 1 / RHYTHM 2 / MOTION 1. */
+
+:root {
+    --ink: #1a1d1b;            /* teks: hitam kehijauan, kontras 15:1 di atas kertas */
+    --muted: #444b46;          /* teks pendukung, kontras 8:1 */
+    --paper: #f3f4f1;          /* latar: abu-putih dingin, bukan krem */
+    --blue: #1d4577;           /* warna inti: biru lambang kabupaten, kontras 9:1 di atas putih */
+    --navy: #1d4577;
+    --navy2: #1d4577;
+    --gold: #1d4577;           /* sorotan lama diganti biru agar aksen merah hanya muncul di satu tempat */
+    --red: #a82b22;            /* satu-satunya aksen: tombol aksi utama dan garis kop, kontras 6.9:1 */
+    --line: #c5cac3;
+    --font-body: Verdana, 'Segoe UI', Tahoma, Geneva, sans-serif; /* Verdana dirancang untuk keterbacaan di layar */
+    --font-display: var(--font-body);
+    --font-mono: var(--font-body);
+}
+
+body { font-size: 18px; line-height: 1.65; background: var(--paper); color: var(--ink); }
+h1, h2, h3 { font-weight: 700; letter-spacing: 0; }
+
+a, button, select, summary, label[for] { cursor: pointer; }
+button:disabled, select:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Label kecil huruf besar tidak dipakai: kalimat biasa lebih mudah dibaca */
+.eyebrow { font-family: var(--font-body); font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--blue); font-weight: 700; }
+.eyebrow::before { display: none; }
+
+/* Header sebagai kop surat */
+header { background: #fff; backdrop-filter: none; border-bottom: 4px double var(--ink); }
+.logo { color: var(--ink); font-size: 20px; }
+.logo small { max-width: 17em; line-height: 1.3; font-family: var(--font-body); font-size: 14px; color: var(--muted); letter-spacing: 0; }
+.logo img, .logo-gambar { height: 52px; width: 52px; background: #000; border-radius: 4px; } /* logo asli berlatar hitam */
+.nav-links { gap: 4px 16px; font-size: 16px; color: var(--ink); }
+.nav-links a { white-space: nowrap; opacity: 1; padding: 10px 4px; border-bottom: 3px solid transparent; }
+.nav-links a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+.nav-links a.active, .nav-links a[aria-current] { color: var(--blue); border-bottom-color: var(--red); }
+.hamburger-btn { font-size: 17px; font-weight: 700; min-height: 48px; padding: 0 16px; border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 4px; }
+
+/* Tabel register: garis tipis antarbaris */
+table th, table td { font-size: 16px; border-color: var(--line); }
+table th { background: #e6e9e3; color: var(--ink); }
+button, .btn { min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ===== BERANDA ===== */
+.beranda { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; padding: 48px 0 36px; }
+.beranda h1 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.25; margin-top: 6px; }
+.beranda p { max-width: 34em; margin-top: 16px; }
+.aksi { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+.tombol { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: var(--red); color: #fff; font-weight: 700; font-size: 18px; border-radius: 4px; border: 2px solid var(--red); }
+.tombol:hover { background: #861f18; border-color: #861f18; }
+.tombol-lain { background: #fff; color: var(--blue); border-color: var(--blue); }
+.tombol-lain:hover { background: #e4ebf4; border-color: var(--blue); }
+.beranda img { width: 100%; height: auto; border-radius: 4px; }
+.beranda figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+
+.ringkas { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 16px 0; font-size: 20px; }
+.ringkas b { font-size: 26px; color: var(--blue); }
+
+.bagian { padding: 48px 0 0; }
+.bagian h2 { font-size: 26px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.ket { color: var(--muted); max-width: 40em; margin: 12px 0 20px; }
+
+.daftar-dusun { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.daftar-dusun a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 56px; padding: 12px 4px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 19px; }
+.daftar-dusun a:hover { background: #e4ebf4; }
+.daftar-dusun span { font-weight: 400; color: var(--muted); font-size: 16px; white-space: nowrap; }
+
+.layanan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 20px; }
+.layanan h3 { font-size: 19px; color: var(--blue); margin: 0 0 4px; }
+.layanan h3:not(:first-child) { margin-top: 32px; }
+.layanan ul { list-style: none; }
+.layanan li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.layanan li a { font-weight: 700; font-size: 19px; text-decoration: underline; text-underline-offset: 4px; }
+.layanan li a:hover { color: var(--blue); }
+.layanan li p { font-size: 16px; color: var(--muted); margin-top: 2px; }
+
+.kaki { background: var(--ink); color: #fff; padding: 40px 0; margin-top: 56px; }
+.kaki-isi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; font-size: 16px; line-height: 1.7; }
+.kaki strong { font-size: 18px; }
+.kaki a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.kaki-bawah { margin-top: 28px; padding-top: 16px; border-top: 1px solid #5b635d; font-size: 15px; }
+
+@media (max-width: 860px) {
+    .beranda { grid-template-columns: 1fr; padding-top: 32px; }
+    .daftar-dusun { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .layanan, .kaki-isi { grid-template-columns: 1fr; gap: 0 40px; }
+    .layanan > div + div { margin-top: 32px; }
+}
+@media (max-width: 520px) {
+    .wrap { padding: 0 20px; }
+    .daftar-dusun { grid-template-columns: 1fr; }
+    .tombol { width: 100%; justify-content: center; }
+    .ringkas { font-size: 18px; }
+}
