@@ -975,7 +975,7 @@ footer {
         size: A4 portrait;
         margin: 1.5cm;
     }
-    header, nav, .filter-bar, .top-action-row, .hamburger-btn, .btn, .btn-primary, .btn-success, .btn-secondary, .tombol-kembali-hp, footer, .modal-overlay, #btnLogin, #btnTambahData, .btn-detail-link, .badge-status {
+    header, nav, .filter-bar, .top-action-row, .hamburger-btn, .btn, .btn-primary, .btn-success, .btn-secondary, .tombol-kembali-hp, footer, .modal-overlay, #btnLogin, #btnTambahData, .btn-detail-link, .btn-scan, .badge-status {
         display: none !important;
     }
     body {
@@ -1008,18 +1008,18 @@ footer {
         margin: 2px 0;
         color: #333;
     }
-    table.data-table {
+    table.data-table, .pamsimas-table {
         width: 100% !important;
         border-collapse: collapse !important;
     }
-    table.data-table th {
+    table.data-table th, .pamsimas-table th {
         background-color: #f2f2f2 !important;
         color: #000 !important;
         border: 1px solid #333 !important;
         padding: 8px !important;
         font-size: 10pt !important;
     }
-    table.data-table td {
+    table.data-table td, .pamsimas-table td {
         border: 1px solid #333 !important;
         padding: 7px 8px !important;
         font-size: 9.5pt !important;
@@ -1032,4 +1032,4 @@ footer {
         border: none !important;
         box-shadow: none !important;
     }
-}
+}

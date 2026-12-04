@@ -1,5 +1,5 @@
 -- =====================================================================
--- LANGKAH 3: Tabel pengaturan (tarif iuran sampah, dll.)
+-- LANGKAH 3: Tabel pengaturan (tarif iuran sampah, tarif air, dll.)
 -- Jalankan di Supabase SQL Editor SETELAH 1-setup-database.sql.
 -- Aman dijalankan berulang.
 -- =====================================================================

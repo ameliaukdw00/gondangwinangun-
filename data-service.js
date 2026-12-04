@@ -1,4 +1,4 @@
-/**
+    /**
  * DATA SERVICE & AUTH SERVICE - DESA GONDANG WINANGUN
  * Terhubung penuh ke Supabase:
  *  - Login petugas lewat Supabase Auth (tidak ada kata sandi di kode)
@@ -352,6 +352,39 @@ const DataService = {
         return true;
     },
 
+    // ---------- PAMSIMAS (hanya petugas) ----------
+    async getPamsimas() {
+        await AuthService.ready;
+        if (!_supabaseClient || !AuthService.isLoggedIn()) return [];
+        try { return await this._ambilSemua('tagihan_pamsimas'); }
+        catch (e) { console.warn(e); return []; }
+    },
+
+    async updatePamsimas(namaWarga, meteran, statusBayar, dusun = '', rt = '') {
+        if (!AuthService.canManage(dusun)) {
+            throw new Error("Akses Ditolak: Anda harus login sebagai Admin untuk mengubah tagihan air!");
+        }
+        _wajibTersambung();
+        const list = await this.getPamsimas();
+        const nm = String(namaWarga).trim().toUpperCase();
+        const ada = list.find(p => String(p.nama_warga || '').trim().toUpperCase() === nm
+                                && String(p.dusun || '').toUpperCase() === String(dusun).toUpperCase());
+        const isi = {};
+        if (meteran !== undefined) isi.meteran = parseFloat(meteran) || 0;
+        if (statusBayar !== undefined) isi.status_pembayaran = statusBayar;
+
+        if (ada) {
+            _cekError(await _supabaseClient.from('tagihan_pamsimas').update(isi).eq('id', ada.id), 'Gagal menyimpan tagihan air');
+        } else {
+            _cekError(await _supabaseClient.from('tagihan_pamsimas').insert([{
+                nama_warga: namaWarga, dusun, rt,
+                meteran: isi.meteran || 0,
+                status_pembayaran: isi.status_pembayaran || 'Belum Lunas'
+            }]), 'Gagal menyimpan tagihan air');
+        }
+        return await this.getPamsimas();
+    },
+
     // ---------- IURAN SAMPAH ----------
     async getSampah() {
         try { return await this._bacaTerlindungi('iuran_sampah_publik', 'iuran_sampah'); }
@@ -464,12 +497,48 @@ const DataService = {
         try { localStorage.setItem('pengaturan_' + kunci, String(nilai)); } catch (e) {}
     },
 
+    // Tarif air Pamsimas: disimpan di tabel pengaturan, di-cache ke localStorage agar hitungTarifPamsimas() tetap sinkron
+    async muatTarifPamsimas() {
+        const kunci = ['pamsimas_t1', 'pamsimas_t2', 'pamsimas_t3', 'pamsimas_beban'];
+        const hasil = await Promise.all(kunci.map(k => this.getPengaturan(k, null)));
+        kunci.forEach((k, i) => { if (hasil[i] != null) { try { localStorage.setItem(k, hasil[i]); } catch (e) {} } });
+    },
+
+    async simpanTarifPamsimas(t1, t2, t3, beban) {
+        await Promise.all([
+            this.simpanPengaturan('pamsimas_t1', t1),
+            this.simpanPengaturan('pamsimas_t2', t2),
+            this.simpanPengaturan('pamsimas_t3', t3),
+            this.simpanPengaturan('pamsimas_beban', beban)
+        ]);
+        try {
+            localStorage.setItem('pamsimas_t1', t1); localStorage.setItem('pamsimas_t2', t2);
+            localStorage.setItem('pamsimas_t3', t3); localStorage.setItem('pamsimas_beban', beban);
+        } catch (e) {}
+    },
+
     // ---------- UTILITAS ----------
     // "Desil 7 (...)" -> 7 ; di luar 1-10 / bukan desil -> null
     nomorDesil(status) {
         const m = String(status || '').match(/desil\s*(\d{1,2})/i);
         const n = m ? parseInt(m[1], 10) : null;
         return (n >= 1 && n <= 10) ? n : null;
+    },
+
+    hitungTarifPamsimas(m3) {
+        let pemakaian = parseFloat(m3) || 0;
+        if (pemakaian === 0) return 0;
+        let beban = parseFloat(localStorage.getItem('pamsimas_beban')) || 5000;
+        let t1 = parseFloat(localStorage.getItem('pamsimas_t1')) || 10000;
+        let t2 = parseFloat(localStorage.getItem('pamsimas_t2')) || 20000;
+        let t3 = parseFloat(localStorage.getItem('pamsimas_t3')) || 30000;
+
+        let tarifAir = 0;
+        if (pemakaian <= 10) tarifAir = t1;
+        else if (pemakaian <= 20) tarifAir = t2;
+        else tarifAir = t3;
+
+        return tarifAir + beban;
     },
 
     formatRupiah(num) {
